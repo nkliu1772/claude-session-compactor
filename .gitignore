@@ -1,0 +1,185 @@
+# =============================================================================
+# claude-session-compactor .gitignore
+# =============================================================================
+# CRITICAL: This project handles sensitive conversation data.
+# Never commit personal data, API keys, or conversation logs.
+# =============================================================================
+
+# =============================================================================
+# PERSONAL DATA PROTECTION (CRITICAL)
+# =============================================================================
+
+# Sample/test data directories
+samples/
+data/
+test_data/
+input/
+output/
+
+# Any JSONL files (conversation logs)
+*.jsonl
+*.jsonl.compact
+*.jsonl.backup
+
+# Compressed output
+compressed/
+summaries/
+
+# User's Claude directory references
+.claude/
+
+# =============================================================================
+# PYTHON
+# =============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# =============================================================================
+# IDE / EDITOR
+# =============================================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# =============================================================================
+# OS GENERATED
+# =============================================================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# =============================================================================
+# LOGS & TEMP FILES
+# =============================================================================
+
+*.log
+logs/
+temp/
+tmp/
+*.tmp
+*.temp
+
+# =============================================================================
+# SECRETS & CREDENTIALS
+# =============================================================================
+
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+credentials.json
