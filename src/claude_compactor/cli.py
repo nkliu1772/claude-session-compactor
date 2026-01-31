@@ -5,7 +5,11 @@ Command-line interface for claude-session-compactor.
 import sys
 
 # Ensure UTF-8 output on Windows
-sys.stdout.reconfigure(encoding="utf-8")
+try:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass  # Ignore if stdout cannot be reconfigured (e.g., in tests)
 
 import click
 from pathlib import Path
@@ -127,10 +131,14 @@ def compress(
             click.echo(f"\n📊 Summary:")
             click.echo(f"   Files found: {len(results)}")
             click.echo(f"   Total size: {_format_size(total_original)}")
-            click.echo(
-                f"   Potential savings: {_format_size(int(total_potential))} "
-                f"({total_potential / total_original * 100:.1f}%)"
-            )
+            if total_original > 0:
+                savings_percent = total_potential / total_original * 100
+                click.echo(
+                    f"   Potential savings: {_format_size(int(total_potential))} "
+                    f"({savings_percent:.1f}%)"
+                )
+            else:
+                click.echo("   Potential savings: N/A (no files found)")
     else:
         click.echo("📦 Compressing... (not yet implemented)")
         click.echo("   Use --dry-run to analyze files")
@@ -174,18 +182,21 @@ def analyze(path: str, recursive: bool):
         click.echo("=" * 60)
         click.echo(f"   Files analyzed: {len(results)}")
         click.echo(f"   Total size: {_format_size(total_bytes)}")
-        click.echo(
-            f"   ❌ Deletable: {_format_size(total_deletable)} "
-            f"({total_deletable / total_bytes * 100:.1f}%)"
-        )
-        click.echo(
-            f"   ⚠️  Compressible: {_format_size(total_compressible)} "
-            f"({total_compressible / total_bytes * 100:.1f}%)"
-        )
-        click.echo(
-            f"   ✅ Important: {_format_size(total_important)} "
-            f"({total_important / total_bytes * 100:.1f}%)"
-        )
+        if total_bytes > 0:
+            click.echo(
+                f"   ❌ Deletable: {_format_size(total_deletable)} "
+                f"({total_deletable / total_bytes * 100:.1f}%)"
+            )
+            click.echo(
+                f"   ⚠️  Compressible: {_format_size(total_compressible)} "
+                f"({total_compressible / total_bytes * 100:.1f}%)"
+            )
+            click.echo(
+                f"   ✅ Important: {_format_size(total_important)} "
+                f"({total_important / total_bytes * 100:.1f}%)"
+            )
+        else:
+            click.echo("   No data to analyze.")
 
 
 @cli.command()

@@ -50,10 +50,10 @@ dev = [
 claude-compactor = "claude_compactor.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/kevinliu/claude-session-compactor"
-Documentation = "https://github.com/kevinliu/claude-session-compactor#readme"
-Repository = "https://github.com/kevinliu/claude-session-compactor"
-Issues = "https://github.com/kevinliu/claude-session-compactor/issues"
+Homepage = "https://github.com/nkliu1772/claude-session-compactor"
+Documentation = "https://github.com/nkliu1772/claude-session-compactor#readme"
+Repository = "https://github.com/nkliu1772/claude-session-compactor"
+Issues = "https://github.com/nkliu1772/claude-session-compactor/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/claude_compactor"]

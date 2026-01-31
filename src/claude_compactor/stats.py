@@ -137,6 +137,12 @@ class TokenCalculator:
             return 0
         return max(1, len(text) // self.CHARS_PER_TOKEN)
 
+    def estimate_tokens_from_chars(self, char_count: int) -> int:
+        """Estimate token count from character count (memory efficient)."""
+        if char_count <= 0:
+            return 0
+        return max(1, char_count // self.CHARS_PER_TOKEN)
+
     def calculate_cost(
         self, input_tokens: int, output_tokens: int
     ) -> tuple[float, float]:
@@ -176,11 +182,12 @@ class TokenCalculator:
         Returns:
             TokenStats with calculated values
         """
-        user_tokens = self.estimate_tokens("x" * user_chars)
-        assistant_tokens = self.estimate_tokens("x" * assistant_chars)
-        thinking_tokens = self.estimate_tokens("x" * thinking_chars)
-        tool_use_tokens = self.estimate_tokens("x" * tool_use_chars)
-        tool_result_tokens = self.estimate_tokens("x" * tool_result_chars)
+        # Use memory-efficient estimation (no string allocation)
+        user_tokens = self.estimate_tokens_from_chars(user_chars)
+        assistant_tokens = self.estimate_tokens_from_chars(assistant_chars)
+        thinking_tokens = self.estimate_tokens_from_chars(thinking_chars)
+        tool_use_tokens = self.estimate_tokens_from_chars(tool_use_chars)
+        tool_result_tokens = self.estimate_tokens_from_chars(tool_result_chars)
 
         # Input = user messages + tool results
         total_input = user_tokens + tool_result_tokens
